@@ -13,21 +13,16 @@ public:
     explicit NetworkManager(QObject *parent = nullptr);
 
 signals:
-    // 数据准备完成信号，传递 JSON 数组给 QML
     void dataReady(const QJsonArray &data);
-    // 错误信号
     void requestError(const QString &errorMsg);
 
 public slots:
-    // 发起 GET 请求
-    void requestData();
+    void requestData(double lat, double lon);  // 改成传入经纬度
 
 private slots:
-    // 请求完成处理
     void onReplyFinished(QNetworkReply *reply);
 
 private:
-    // 网络管理核心对象
     QNetworkAccessManager *m_nam;
 };
 

@@ -1,35 +1,34 @@
 import QtQuick.Window 2.15
 import QtQuick 2.15
 import QtQuick.Controls 2.15
+import QtQuick.Layouts 1.15
 import HttpModule 1.0
 
 Window {
-    width: 500
+    width: 520
     height: 600
     visible: true
-    title: "长沙天气"
-    color: "#f7f8fa"
+    title: "天气查询"
+    color: "#f0f2f5"
 
     NetworkManager {
         id: netManager
 
-        // ✅ 这里修复了！正确名称是 data，不是 dataArray
         onDataReady: {
             loading.visible = false
             listModel.clear()
-
             var item = data[0]
             listModel.append({
-                "temp": item.temperature,
-                "wind": item.windspeed,
-                "time": item.time,
-                "status": item.status
+                temp: item.temp,
+                wind: item.wind,
+                time: item.time,
+                status: item.status
             })
         }
 
         onRequestError: {
             loading.visible = false
-            errorTxt.text = errorMsg
+            errorText.text = errorMsg
         }
     }
 
@@ -39,72 +38,112 @@ Window {
         visible: false
     }
 
+    // 错误提示（纯 anchors，无任何 margin）
     Text {
-        id: errorTxt
+        id: errorText
         anchors.top: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
         color: "red"
-        font.pixelSize: 16
+        font.pixelSize: 14
     }
 
-    Button {
+    // 城市按钮（底部布局）
+    RowLayout {
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        text: "获取长沙天气"
-        onClicked: {
-            errorTxt.text = ""
-            listModel.clear()
-            loading.visible = true
-            netManager.requestData()
+        spacing: 12
+
+        Button {
+            text: "长沙"
+            onClicked: {
+                errorText.text = ""
+                listModel.clear()
+                loading.visible = true
+                netManager.requestData(28.1941, 112.9798)
+            }
+        }
+        Button {
+            text: "北京"
+            onClicked: {
+                errorText.text = ""
+                listModel.clear()
+                loading.visible = true
+                netManager.requestData(39.9042, 116.4074)
+            }
+        }
+        Button {
+            text: "上海"
+            onClicked: {
+                errorText.text = ""
+                listModel.clear()
+                loading.visible = true
+                netManager.requestData(31.2304, 121.4737)
+            }
+        }
+        Button {
+            text: "广州"
+            onClicked: {
+                errorText.text = ""
+                listModel.clear()
+                loading.visible = true
+                netManager.requestData(23.1291, 113.2644)
+            }
         }
     }
 
     ListModel { id: listModel }
 
+    // 列表（完全基础写法，无任何高级属性）
     ListView {
-        anchors.fill: parent
-        anchors.bottomMargin: 80
+        anchors.top: parent.top
+        anchors.bottom: parent.bottom
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottomMargin: 100 // 这个是 ListView 自带的，一定支持
         model: listModel
+        clip: true
 
         delegate: Rectangle {
             width: parent.width - 40
             height: 280
             color: "white"
-            radius: 12
+            radius: 16
             anchors.horizontalCenter: parent.horizontalCenter
 
             Column {
                 anchors.centerIn: parent
-                spacing: 12
+                spacing: 14
 
                 Text {
-                    text: "长沙实时天气"
-                    font.pixelSize: 24
+                    text: "实时天气"
+                    font.pixelSize: 26
                     font.bold: true
+                    anchors.horizontalCenter: parent.horizontalCenter
                 }
-
                 Text {
                     text: "天气：" + status
-                    font.pixelSize: 26
-                    color: "#ff6700"
+                    font.pixelSize: 24
+                    color: "#ff5722"
                     font.bold: true
+                    anchors.horizontalCenter: parent.horizontalCenter
                 }
-
                 Text {
                     text: "温度：" + temp + " ℃"
                     font.pixelSize: 22
-                    color: "#0066cc"
+                    color: "#2196f3"
+                    anchors.horizontalCenter: parent.horizontalCenter
                 }
-
                 Text {
                     text: "风速：" + wind + " km/h"
                     font.pixelSize: 18
+                    color: "#666"
+                    anchors.horizontalCenter: parent.horizontalCenter
                 }
-
                 Text {
                     text: "更新时间：" + time
                     font.pixelSize: 14
-                    color: "#666"
+                    color: "#999"
+                    anchors.horizontalCenter: parent.horizontalCenter
                 }
             }
         }
