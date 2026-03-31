@@ -1,29 +1,29 @@
 import QtQuick.Window 2.15
 import QtQuick 2.15
 import QtQuick.Controls 2.15
-import QtQuick.Layouts 1.15
 import HttpModule 1.0
 
 Window {
-    width: 520
-    height: 600
+    width: 500
+    height: 700
     visible: true
-    title: "天气查询"
-    color: "#f0f2f5"
+    title: "7天天气预报"
+    color: "#f4f6f8"
 
     NetworkManager {
-        id: netManager
+        id: net
 
-        onDataReady: {
+        onDailyDataReady: {
             loading.visible = false
             listModel.clear()
-            var item = data[0]
-            listModel.append({
-                temp: item.temp,
-                wind: item.wind,
-                time: item.time,
-                status: item.status
-            })
+            for(var i=0;i<data.length;i++){
+                var d = data[i]
+                listModel.append({
+                    "day": d.day,
+                    "temp": d.temp,
+                    "code": d.code
+                })
+            }
         }
 
         onRequestError: {
@@ -38,7 +38,6 @@ Window {
         visible: false
     }
 
-    // 错误提示（纯 anchors，无任何 margin）
     Text {
         id: errorText
         anchors.top: parent.top
@@ -47,105 +46,69 @@ Window {
         font.pixelSize: 14
     }
 
-    // 城市按钮（底部布局）
-    RowLayout {
+    // 城市按钮
+    Row {
+        anchors.bottomMargin: 20
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
-        spacing: 12
+        spacing: 10
 
-        Button {
-            text: "长沙"
-            onClicked: {
-                errorText.text = ""
-                listModel.clear()
-                loading.visible = true
-                netManager.requestData(28.1941, 112.9798)
-            }
-        }
-        Button {
-            text: "北京"
-            onClicked: {
-                errorText.text = ""
-                listModel.clear()
-                loading.visible = true
-                netManager.requestData(39.9042, 116.4074)
-            }
-        }
-        Button {
-            text: "上海"
-            onClicked: {
-                errorText.text = ""
-                listModel.clear()
-                loading.visible = true
-                netManager.requestData(31.2304, 121.4737)
-            }
-        }
-        Button {
-            text: "广州"
-            onClicked: {
-                errorText.text = ""
-                listModel.clear()
-                loading.visible = true
-                netManager.requestData(23.1291, 113.2644)
-            }
-        }
+        Button { text:"长沙"; onClicked: get(28.1941,112.9798) }
+        Button { text:"北京"; onClicked: get(39.9042,116.4074) }
+        Button { text:"上海"; onClicked: get(31.2304,121.4737) }
+        Button { text:"广州"; onClicked: get(23.1291,113.2644) }
+    }
+
+    function get(lat,lng){
+        errorText.text = ""
+        listModel.clear()
+        loading.visible = true
+        net.request7Days(lat,lng)
     }
 
     ListModel { id: listModel }
 
-    // 列表（完全基础写法，无任何高级属性）
     ListView {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.bottomMargin: 100 // 这个是 ListView 自带的，一定支持
+        anchors.bottomMargin: 100
         model: listModel
-        clip: true
+        spacing: 10
 
         delegate: Rectangle {
             width: parent.width - 40
-            height: 280
+            height: 100
             color: "white"
-            radius: 16
+            radius: 12
             anchors.horizontalCenter: parent.horizontalCenter
 
-            Column {
+            Row {
                 anchors.centerIn: parent
-                spacing: 14
+                spacing: 20
 
                 Text {
-                    text: "实时天气"
-                    font.pixelSize: 26
-                    font.bold: true
-                    anchors.horizontalCenter: parent.horizontalCenter
+                    text: getIcon(code)
+                    font.pixelSize: 36
                 }
-                Text {
-                    text: "天气：" + status
-                    font.pixelSize: 24
-                    color: "#ff5722"
-                    font.bold: true
-                    anchors.horizontalCenter: parent.horizontalCenter
-                }
-                Text {
-                    text: "温度：" + temp + " ℃"
-                    font.pixelSize: 22
-                    color: "#2196f3"
-                    anchors.horizontalCenter: parent.horizontalCenter
-                }
-                Text {
-                    text: "风速：" + wind + " km/h"
-                    font.pixelSize: 18
-                    color: "#666"
-                    anchors.horizontalCenter: parent.horizontalCenter
-                }
-                Text {
-                    text: "更新时间：" + time
-                    font.pixelSize: 14
-                    color: "#999"
-                    anchors.horizontalCenter: parent.horizontalCenter
+
+                Column {
+                    spacing:6
+                    Text { text: day }
+                    Text { text: temp + "°C" }
                 }
             }
         }
+    }
+
+    function getIcon(code){
+        if(code == 0) return "☀️"
+        if(code >=1 && code <=3) return "⛅"
+        if(code >=51 && code <=67) return "🌧️"
+        if(code >=70 && code <=79) return "❄️"
+        if(code ==45 || code ==48) return "🌫️"
+        if(code >=80) return "🌦️"
+        return "🌈"
     }
 }

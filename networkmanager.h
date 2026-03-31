@@ -13,11 +13,11 @@ public:
     explicit NetworkManager(QObject *parent = nullptr);
 
 signals:
-    void dataReady(const QJsonArray &data);
+    void dailyDataReady(const QJsonArray &data);
     void requestError(const QString &errorMsg);
 
 public slots:
-    void requestData(double lat, double lon);  // 改成传入经纬度
+    void request7Days(double lat, double lon);
 
 private slots:
     void onReplyFinished(QNetworkReply *reply);
@@ -26,4 +26,4 @@ private:
     QNetworkAccessManager *m_nam;
 };
 
-#endif // NETWORKMANAGER_H
+#endif
