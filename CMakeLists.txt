@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.16)
+
+project(http_demo VERSION 0.1 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Quick)
+find_package(Qt6 6.2 REQUIRED COMPONENTS Core Quick Network)
+
+qt_standard_project_setup(REQUIRES 6.8)
+
+qt_add_executable(apphttp_demo
+    main.cpp
+)
+
+qt_add_qml_module(apphttp_demo
+    URI http_demo
+    QML_FILES
+        Main.qml
+        SOURCES networkmanager.h networkmanager.cpp
+)
+
+# Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
+# If you are developing for iOS or macOS you should consider setting an
+# explicit, fixed bundle identifier manually though.
+set_target_properties(apphttp_demo PROPERTIES
+#    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.apphttp_demo
+    MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
+    MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
+    MACOSX_BUNDLE TRUE
+    WIN32_EXECUTABLE TRUE
+)
+
+target_link_libraries(apphttp_demo
+    PRIVATE Qt6::Quick
+)
+
+include(GNUInstallDirs)
+install(TARGETS apphttp_demo
+    BUNDLE DESTINATION .
+    LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+)
