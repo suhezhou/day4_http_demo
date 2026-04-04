@@ -30,6 +30,13 @@ Window {
                 forecastModel.clear()
             }
         }
+
+        onLoadingChanged: {
+            if (loading) {
+                weatherData = ({})
+                forecastModel.clear()
+            }
+        }
     }
 
     ListModel {
@@ -95,6 +102,7 @@ Window {
                             placeholderText: "例如：长沙、北京、Shanghai"
                             font.pixelSize: 16
                             selectByMouse: true
+                            enabled: !net.loading
                             onAccepted: net.fetchWeather(text)
                         }
 
