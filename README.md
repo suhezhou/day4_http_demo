@@ -12,6 +12,12 @@
 - 支持加载状态、错误提示和 API Key 图形界面配置
 - 高德 Key 会通过 `QSettings` 持久化保存，下次启动可直接使用
 
+## 具体演示图片（前两张图片没有更新，但是大差不差）
+<img width="701" height="1034" alt="8a2a6cecf113a53b7709a893de2b9d7c" src="https://github.com/user-attachments/assets/bd957e6d-683d-4a09-aa0c-9c5ede0688c7" />
+<img width="692" height="972" alt="5b6295b13eb2a8bc603345b8bcc56b3c" src="https://github.com/user-attachments/assets/7ded063b-9c08-44c9-9d60-ea82311b662d" />
+<img width="814" height="1187" alt="QQ_1775316426388" src="https://github.com/user-attachments/assets/68a1a13c-db91-4856-bde6-8814930b842d" />
+<img width="814" height="1187" alt="QQ_1775316478542" src="https://github.com/user-attachments/assets/0552cb89-f4d5-4884-a3cb-ef87f69e4fff" />
+
 ## 技术结构
 
 - [main.cpp](D:/Qt_qml_proj/http_demo/main.cpp)：应用入口，设置应用信息并注册 `NetworkManager`
