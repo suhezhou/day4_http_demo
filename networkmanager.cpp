@@ -365,6 +365,7 @@ void NetworkManager::saveApiKey(const QString &apiKey)
     QSettings settings = createSettings();
     settings.setValue(QLatin1StringView(kAmapApiKeySetting), trimmedKey);
     settings.sync();
+    qputenv("AMAP_API_KEY", trimmedKey.toUtf8());
 
     const bool configured = !trimmedKey.isEmpty();
     if (m_apiKeyConfigured != configured) {

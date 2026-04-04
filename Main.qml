@@ -174,9 +174,19 @@ Window {
                                 height: 30
                                 text: "\u9009\u62E9"
                                 onClicked: {
+                                    const selectedLocation = {
+                                        name: modelData.name,
+                                        city: modelData.city,
+                                        admin1: modelData.admin1,
+                                        district: modelData.district,
+                                        country: modelData.country,
+                                        latitude: modelData.latitude,
+                                        longitude: modelData.longitude,
+                                        displayName: modelData.displayName
+                                    }
+                                    net.fetchWeatherForLocation(selectedLocation)
                                     showLocationPicker = false
                                     locationOptions = []
-                                    net.fetchWeatherForLocation(modelData)
                                 }
                             }
                         }
@@ -293,7 +303,10 @@ Window {
             width: 82
             height: 30
             text: net.apiKeyConfigured ? "Key\u5DF2\u914D" : "\u914D\u7F6E Key"
-            onClicked: showApiKeyDialog = true
+            onClicked: {
+                apiKeyInput.text = ""
+                showApiKeyDialog = true
+            }
         }
 
         TextField {
