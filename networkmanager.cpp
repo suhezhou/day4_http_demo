@@ -2,7 +2,6 @@
 
 #include <QEventLoop>
 #include <QJsonDocument>
-#include <QJsonObject>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -24,7 +23,7 @@ void WeatherWorker::requestWeatherForCity(const QString &cityName)
 {
     const QString trimmedCityName = cityName.trimmed();
     if (trimmedCityName.isEmpty()) {
-        emit requestFailed(QStringLiteral("请输入城市名称。"));
+        emit requestFailed(QStringLiteral(u"\u8BF7\u8F93\u5165\u57CE\u5E02\u540D\u79F0\u3002"));
         return;
     }
 
@@ -45,7 +44,7 @@ void WeatherWorker::requestWeatherForCity(const QString &cityName)
 
     const QVariantList geoResults = geoResponse.value(QStringLiteral("results")).toList();
     if (geoResults.isEmpty()) {
-        emit requestFailed(QStringLiteral("未找到该城市，请检查输入是否正确。"));
+        emit requestFailed(QStringLiteral(u"\u672A\u627E\u5230\u8BE5\u57CE\u5E02\uFF0C\u8BF7\u68C0\u67E5\u8F93\u5165\u662F\u5426\u6B63\u786E\u3002"));
         return;
     }
 
@@ -89,12 +88,12 @@ QVariantMap WeatherWorker::requestJsonObject(const QUrl &url, QString &errorMess
     eventLoop.exec();
 
     if (!reply) {
-        errorMessage = QStringLiteral("网络请求已中断。");
+        errorMessage = QStringLiteral(u"\u7F51\u7EDC\u8BF7\u6C42\u5DF2\u4E2D\u65AD\u3002");
         return {};
     }
 
     if (reply->error() != QNetworkReply::NoError) {
-        errorMessage = QStringLiteral("网络请求失败：%1").arg(reply->errorString());
+        errorMessage = QStringLiteral(u"\u7F51\u7EDC\u8BF7\u6C42\u5931\u8D25\uFF1A%1").arg(reply->errorString());
         reply->deleteLater();
         return {};
     }
@@ -102,7 +101,7 @@ QVariantMap WeatherWorker::requestJsonObject(const QUrl &url, QString &errorMess
     const QJsonDocument document = QJsonDocument::fromJson(reply->readAll());
     reply->deleteLater();
     if (!document.isObject()) {
-        errorMessage = QStringLiteral("服务返回的数据无法解析。");
+        errorMessage = QStringLiteral(u"\u670D\u52A1\u8FD4\u56DE\u7684\u6570\u636E\u65E0\u6CD5\u89E3\u6790\u3002");
         return {};
     }
 
@@ -119,13 +118,13 @@ QVariantMap WeatherWorker::buildWeatherResult(const QVariantMap &geoResult, cons
     const QVariantList tempMinList = daily.value(QStringLiteral("temperature_2m_min")).toList();
 
     if (current.isEmpty() || dates.isEmpty() || weatherCodes.isEmpty() || tempMaxList.isEmpty() || tempMinList.isEmpty()) {
-        errorMessage = QStringLiteral("天气数据不完整，请稍后重试。");
+        errorMessage = QStringLiteral(u"\u5929\u6C14\u6570\u636E\u4E0D\u5B8C\u6574\uFF0C\u8BF7\u7A0D\u540E\u91CD\u8BD5\u3002");
         return {};
     }
 
     const int dayCount = qMin(qMin(dates.size(), weatherCodes.size()), qMin(qMin(tempMaxList.size(), tempMinList.size()), kForecastDays));
     if (dayCount <= 0) {
-        errorMessage = QStringLiteral("未获取到有效天气数据。");
+        errorMessage = QStringLiteral(u"\u672A\u83B7\u53D6\u5230\u6709\u6548\u5929\u6C14\u6570\u636E\u3002");
         return {};
     }
 
@@ -161,24 +160,24 @@ QVariantMap WeatherWorker::buildWeatherResult(const QVariantMap &geoResult, cons
 QString WeatherWorker::weatherDescription(int weatherCode) const
 {
     if (weatherCode == 0) {
-        return QStringLiteral("晴朗");
+        return QStringLiteral(u"\u6674\u6717");
     }
     if (weatherCode >= 1 && weatherCode <= 3) {
-        return QStringLiteral("多云");
+        return QStringLiteral(u"\u591A\u4E91");
     }
     if (weatherCode == 45 || weatherCode == 48) {
-        return QStringLiteral("雾");
+        return QStringLiteral(u"\u96FE");
     }
     if ((weatherCode >= 51 && weatherCode <= 57) || (weatherCode >= 61 && weatherCode <= 67) || (weatherCode >= 80 && weatherCode <= 82)) {
-        return QStringLiteral("降雨");
+        return QStringLiteral(u"\u964D\u96E8");
     }
     if ((weatherCode >= 71 && weatherCode <= 77) || weatherCode == 85 || weatherCode == 86) {
-        return QStringLiteral("降雪");
+        return QStringLiteral(u"\u964D\u96EA");
     }
     if (weatherCode >= 95) {
-        return QStringLiteral("雷暴");
+        return QStringLiteral(u"\u96F7\u66B4");
     }
-    return QStringLiteral("未知");
+    return QStringLiteral(u"\u672A\u77E5");
 }
 
 NetworkManager::NetworkManager(QObject *parent)

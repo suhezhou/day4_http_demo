@@ -8,7 +8,7 @@ Window {
     width: 520
     height: 760
     visible: true
-    title: "城市天气查询"
+    title: "\u57CE\u5E02\u5929\u6C14\u67E5\u8BE2"
     color: "#eef3f8"
 
     property var weatherData: ({})
@@ -78,14 +78,14 @@ Window {
                     spacing: 14
 
                     Text {
-                        text: "输入城市名称查询天气"
+                        text: "\u8F93\u5165\u57CE\u5E02\u540D\u79F0\u67E5\u8BE2\u5929\u6C14"
                         font.pixelSize: 24
                         font.bold: true
                         color: "#20324a"
                     }
 
                     Text {
-                        text: "先调用地理编码接口获取坐标，再请求 Open-Meteo 天气预报。"
+                        text: "\u5148\u8C03\u7528\u5730\u7406\u7F16\u7801\u63A5\u53E3\u83B7\u53D6\u5750\u6807\uFF0C\u518D\u8BF7\u6C42 Open-Meteo \u5929\u6C14\u9884\u62A5\u3002"
                         wrapMode: Text.WordWrap
                         color: "#59708a"
                         font.pixelSize: 14
@@ -99,7 +99,7 @@ Window {
                         TextField {
                             id: cityInput
                             Layout.fillWidth: true
-                            placeholderText: "例如：长沙、北京、Shanghai"
+                            placeholderText: "\u4F8B\u5982\uFF1A\u957F\u6C99\u3001\u5317\u4EAC\u3001Shanghai"
                             font.pixelSize: 16
                             selectByMouse: true
                             enabled: !net.loading
@@ -108,7 +108,7 @@ Window {
 
                         Button {
                             id: searchButton
-                            text: net.loading ? "查询中..." : "查询"
+                            text: net.loading ? "\u67E5\u8BE2\u4E2D..." : "\u67E5\u8BE2"
                             enabled: !net.loading
                             onClicked: net.fetchWeather(cityInput.text)
                         }
@@ -119,7 +119,7 @@ Window {
                         spacing: 8
 
                         Repeater {
-                            model: ["长沙", "北京", "上海", "广州"]
+                            model: ["\u957F\u6C99", "\u5317\u4EAC", "\u4E0A\u6D77", "\u5E7F\u5DDE"]
 
                             delegate: Button {
                                 text: modelData
@@ -151,7 +151,7 @@ Window {
 
                             Text {
                                 Layout.fillWidth: true
-                                text: net.loading ? "正在获取地理编码和天气数据，请稍候..." : net.errorMessage
+                                text: net.loading ? "\u6B63\u5728\u83B7\u53D6\u5730\u7406\u7F16\u7801\u548C\u5929\u6C14\u6570\u636E\uFF0C\u8BF7\u7A0D\u5019..." : net.errorMessage
                                 color: net.loading ? "#285a8a" : "#b23a2a"
                                 wrapMode: Text.WordWrap
                                 font.pixelSize: 14
@@ -173,7 +173,7 @@ Window {
                     spacing: 12
 
                     Text {
-                        text: weatherData.city + (weatherData.admin1 ? " · " + weatherData.admin1 : "") + (weatherData.country ? " · " + weatherData.country : "")
+                        text: weatherData.city + (weatherData.admin1 ? " \u00B7 " + weatherData.admin1 : "") + (weatherData.country ? " \u00B7 " + weatherData.country : "")
                         color: "white"
                         font.pixelSize: 24
                         font.bold: true
@@ -182,7 +182,7 @@ Window {
                     }
 
                     Text {
-                        text: "坐标 " + Number(weatherData.latitude).toFixed(2) + ", " + Number(weatherData.longitude).toFixed(2)
+                        text: "\u5750\u6807 " + Number(weatherData.latitude).toFixed(2) + ", " + Number(weatherData.longitude).toFixed(2)
                         color: "#dbeeff"
                         font.pixelSize: 14
                     }
@@ -200,7 +200,7 @@ Window {
                             spacing: 6
 
                             Text {
-                                text: Number(weatherData.temperature).toFixed(1) + " °C"
+                                text: Number(weatherData.temperature).toFixed(1) + " \u00B0C"
                                 color: "white"
                                 font.pixelSize: 34
                                 font.bold: true
@@ -213,7 +213,7 @@ Window {
                             }
 
                             Text {
-                                text: "湿度 " + weatherData.humidity + " %"
+                                text: "\u6E7F\u5EA6 " + weatherData.humidity + " %"
                                 color: "#dbeeff"
                                 font.pixelSize: 16
                             }
@@ -236,7 +236,7 @@ Window {
                     spacing: 12
 
                     Text {
-                        text: "未来 7 天天气预报"
+                        text: "\u672A\u6765 7 \u5929\u5929\u6C14\u9884\u62A5"
                         font.pixelSize: 20
                         font.bold: true
                         color: "#20324a"
@@ -282,7 +282,7 @@ Window {
                                 }
 
                                 Text {
-                                    text: Number(tempMin).toFixed(1) + " / " + Number(tempMax).toFixed(1) + " °C"
+                                    text: Number(tempMin).toFixed(1) + " / " + Number(tempMax).toFixed(1) + " \u00B0C"
                                     color: "#20324a"
                                     font.pixelSize: 15
                                 }
@@ -304,22 +304,22 @@ Window {
         if (parts.length !== 3) {
             return dateString
         }
-        return parts[1] + "月" + parts[2] + "日"
+        return parts[1] + "\u6708" + parts[2] + "\u65E5"
     }
 
     function weatherEmoji(code) {
         if (code === 0)
-            return "☀"
+            return "\u2600"
         if (code >= 1 && code <= 3)
-            return "⛅"
+            return "\u26C5"
         if (code === 45 || code === 48)
-            return "🌫"
+            return "\uD83C\uDF2B"
         if ((code >= 51 && code <= 57) || (code >= 61 && code <= 67) || (code >= 80 && code <= 82))
-            return "🌧"
+            return "\uD83C\uDF27"
         if ((code >= 71 && code <= 77) || code === 85 || code === 86)
-            return "❄"
+            return "\u2744"
         if (code >= 95)
-            return "⛈"
-        return "🌤"
+            return "\u26C8"
+        return "\uD83C\uDF24"
     }
 }
