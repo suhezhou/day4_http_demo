@@ -4,7 +4,6 @@ project(http_demo VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick)
 find_package(Qt6 6.2 REQUIRED COMPONENTS Core Quick Network)
 
 qt_standard_project_setup(REQUIRES 6.8)
@@ -32,7 +31,10 @@ set_target_properties(apphttp_demo PROPERTIES
 )
 
 target_link_libraries(apphttp_demo
-    PRIVATE Qt6::Quick
+    PRIVATE
+        Qt6::Core
+        Qt6::Quick
+        Qt6::Network
 )
 
 include(GNUInstallDirs)
