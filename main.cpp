@@ -6,6 +6,8 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
+    QCoreApplication::setOrganizationName("http_demo");
+    QCoreApplication::setApplicationName("http_demo");
 
     qmlRegisterType<NetworkManager>("HttpModule", 1, 0, "NetworkManager");
 
